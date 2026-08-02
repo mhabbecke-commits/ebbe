@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { HauptNavigation } from "@/components/nav/HauptNavigation";
+import { EbbeProvider } from "@/context/EbbeContext";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -35,10 +36,12 @@ export default function RootLayout({
       className={`${bricolageGrotesque.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-offwhite pb-16 font-body text-petrol antialiased md:pb-0">
-        <HauptNavigation />
-        <main className="mx-auto max-w-5xl px-4 py-6 md:py-10">
-          {children}
-        </main>
+        <EbbeProvider>
+          <HauptNavigation />
+          <main className="mx-auto max-w-5xl px-4 py-6 md:py-10">
+            {children}
+          </main>
+        </EbbeProvider>
       </body>
     </html>
   );
