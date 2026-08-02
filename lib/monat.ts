@@ -5,6 +5,21 @@ export function istInMonat(iso: string, jahr: number, monat: number): boolean {
   return datum.getFullYear() === jahr && datum.getMonth() + 1 === monat;
 }
 
+export interface MonatsPunkt {
+  jahr: number;
+  monat: number;
+}
+
+/** Die letzten `anzahl` Monate bis einschließlich (ankerJahr, ankerMonat), aufsteigend sortiert. */
+export function letzteMonate(ankerJahr: number, ankerMonat: number, anzahl: number): MonatsPunkt[] {
+  const ergebnis: MonatsPunkt[] = [];
+  for (let i = anzahl - 1; i >= 0; i--) {
+    const datum = new Date(ankerJahr, ankerMonat - 1 - i, 1);
+    ergebnis.push({ jahr: datum.getFullYear(), monat: datum.getMonth() + 1 });
+  }
+  return ergebnis;
+}
+
 export interface TagesGruppe {
   tag: string;
   transaktionen: Transaktion[];
