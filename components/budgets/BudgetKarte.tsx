@@ -51,7 +51,7 @@ export function BudgetKarte({ kategorie, jahr, monat, monatsbetrag }: BudgetKart
   }
 
   return (
-    <div className="rounded-card bg-card p-5">
+    <div className="overflow-hidden rounded-card bg-card p-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span

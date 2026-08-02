@@ -85,7 +85,7 @@ function UebersichtInhalt() {
       </div>
 
       {gesamtBudgetCents > 0 && (
-        <div className="mt-4 rounded-card bg-card p-5">
+        <div className="mt-4 overflow-hidden rounded-card bg-card p-5">
           <p className="mb-2 text-sm text-slate">Gesamtbudget</p>
           <Tidenband budgetCents={gesamtBudgetCents} verbrauchtCents={ausgabenCents} jahr={jahr} monat={monat} />
         </div>

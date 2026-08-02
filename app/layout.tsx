@@ -4,20 +4,24 @@ import "./globals.css";
 import { HauptNavigation } from "@/components/nav/HauptNavigation";
 import { EbbeProvider } from "@/context/EbbeContext";
 
+// Nur die im UI tatsächlich verwendeten Schriftschnitte laden (statt der vollen
+// Variable-Font-Bandbreite) — spart Transfergröße ohne sichtbaren Unterschied.
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
+  weight: ["500", "600"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {

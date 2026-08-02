@@ -1,12 +1,10 @@
 "use client";
 
 import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import { useEbbe } from "@/context/EbbeContext";
 import { useAktiverMonat } from "@/lib/useAktiverMonat";
 import { MonatsSwitcher } from "@/components/monat/MonatsSwitcher";
-import { KategorieDonut } from "@/components/auswertung/KategorieDonut";
-import { EinnahmenAusgabenBalken } from "@/components/auswertung/EinnahmenAusgabenBalken";
-import { KategorieVerlauf } from "@/components/auswertung/KategorieVerlauf";
 import { VergleichsTabelle } from "@/components/auswertung/VergleichsTabelle";
 
 function LadeSkeleton() {
@@ -14,6 +12,22 @@ function LadeSkeleton() {
     <div className="h-64 animate-pulse rounded-card bg-card motion-reduce:animate-none" aria-hidden="true" />
   );
 }
+
+// Dynamisch geladen: Recharts ist eine schwere Abhängigkeit, die sonst der
+// automatischen Chunk-Optimierung zum Opfer fällt und in einem geteilten Chunk
+// landet, den auch Routen ohne Diagramme laden würden.
+const KategorieDonut = dynamic(
+  () => import("@/components/auswertung/KategorieDonut").then((m) => m.KategorieDonut),
+  { ssr: false, loading: () => <LadeSkeleton /> },
+);
+const EinnahmenAusgabenBalken = dynamic(
+  () => import("@/components/auswertung/EinnahmenAusgabenBalken").then((m) => m.EinnahmenAusgabenBalken),
+  { ssr: false, loading: () => <LadeSkeleton /> },
+);
+const KategorieVerlauf = dynamic(
+  () => import("@/components/auswertung/KategorieVerlauf").then((m) => m.KategorieVerlauf),
+  { ssr: false, loading: () => <LadeSkeleton /> },
+);
 
 function AuswertungInhalt() {
   const { zustand, hydriert } = useEbbe();

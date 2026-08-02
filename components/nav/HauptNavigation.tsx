@@ -75,7 +75,7 @@ function NavListe({ pathname, hrefFuer }: NavListeProps) {
           {NAV_EINTRAEGE.map(({ href, label, icon: Icon }) => {
             const aktiv = pathname === href;
             return (
-              <li key={href} className="flex-1">
+              <li key={href} className="min-w-0 flex-1">
                 <Link
                   href={hrefFuer(href)}
                   aria-current={aktiv ? "page" : undefined}
@@ -84,7 +84,9 @@ function NavListe({ pathname, hrefFuer }: NavListeProps) {
                   }`}
                 >
                   <Icon size={20} aria-hidden="true" />
-                  {label}
+                  <span className="w-full break-words px-0.5 text-center text-[11px] leading-tight">
+                    {label}
+                  </span>
                 </Link>
               </li>
             );
