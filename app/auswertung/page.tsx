@@ -15,7 +15,10 @@ function LadeSkeleton() {
 
 // Dynamisch geladen: Recharts ist eine schwere Abhängigkeit, die sonst der
 // automatischen Chunk-Optimierung zum Opfer fällt und in einem geteilten Chunk
-// landet, den auch Routen ohne Diagramme laden würden.
+// landet, den auch Routen ohne Diagramme laden würden. Von mehreren erprobten
+// Aufteilungen (ein gemeinsamer Chunk für alle drei Diagramme; Donut+Balken
+// zusammen und Verlauf separat) schnitt diese — jede Chart-Komponente einzeln
+// dynamisch importiert — im Lighthouse-Vergleich am besten ab.
 const KategorieDonut = dynamic(
   () => import("@/components/auswertung/KategorieDonut").then((m) => m.KategorieDonut),
   { ssr: false, loading: () => <LadeSkeleton /> },

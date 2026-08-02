@@ -9,7 +9,7 @@ import { EbbeProvider } from "@/context/EbbeContext";
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["600"],
 });
 
 const inter = Inter({

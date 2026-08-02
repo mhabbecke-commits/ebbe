@@ -19,7 +19,7 @@ export function MonatsSwitcher() {
       >
         <ChevronLeft size={20} aria-hidden="true" />
       </button>
-      <span className="min-w-[11ch] text-center font-display text-lg font-medium capitalize text-petrol">
+      <span className="min-w-[11ch] text-center font-display text-lg font-semibold capitalize text-petrol">
         {label}
       </span>
       <button
