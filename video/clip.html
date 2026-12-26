@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Ebbe-Clip</title>
+<style>
+@font-face { font-family: Bricolage; font-weight: 600; src: url(material/bricolage-600.woff2); }
+@font-face { font-family: Inter; font-weight: 400 600; src: url(material/inter.woff2); }
+@font-face { font-family: Plex; src: url(material/plex-mono-400.woff2); }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #f4f6f5; }
+#buehne { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f4f6f5; color: #0f3a3d; font-family: Inter; }
+#buehne > * { position: absolute; }
+.titel { font: 600 104px/1.08 Bricolage; letter-spacing: -.02em; white-space: nowrap; }
+.zahl { font-family: Plex; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.posten { font-size: 38px; color: #c4452f; left: 0; top: 0; width: 126px; text-align: center; }
+#fenster { left: 680px; top: 110px; width: 1160px; height: 860px; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px #0f3a3d2e; background: #fff; }
+#fenster img { position: absolute; inset: 0; width: 100%; height: 100%; }
+svg { left: 0; top: 0; }
+</style>
+<div id="buehne">
+  <div id="t1" class="titel" style="left:140px;top:130px">40 € pro Woche<br>für Lieferdienste.</div>
+  <div id="woche" class="zahl" style="right:140px;top:276px;font-size:44px;color:#5c6b6a"></div>
+  <div id="posten"></div>
+  <div id="summe" class="zahl" style="left:0;width:1920px;top:330px;text-align:center;font-size:250px;line-height:1;letter-spacing:-.05em"></div>
+  <div id="t2" class="titel" style="left:0;width:1920px;top:640px;text-align:center">im Jahr.</div>
+
+  <div id="t3" class="titel" style="left:140px;top:170px">Sehen, wo der Monat steht.</div>
+  <div id="tag" class="zahl" style="left:140px;top:400px;font-size:44px;color:#5c6b6a"></div>
+  <svg id="band" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs><clipPath id="pille"><rect id="pilleRect" /></clipPath></defs>
+    <rect id="spur" fill="#fff" />
+    <path id="wasser" fill="#0f3a3d" clip-path="url(#pille)" />
+    <line id="plan" stroke="#e8a03c" stroke-width="7" stroke-linecap="round" />
+  </svg>
+  <div id="planText" style="top:706px;width:300px;text-align:center;font-size:40px;font-weight:500;color:#5c6b6a">Plan</div>
+  <div id="rest" class="zahl" style="left:140px;top:800px;font-size:76px"></div>
+
+  <div id="t4" class="titel" style="left:100px;top:380px;font-size:76px;white-space:normal;width:560px">Ohne Konto.</div>
+  <div id="t5" class="titel" style="left:100px;top:490px;font-size:76px;white-space:normal;width:560px">Alles bleibt auf deinem Gerät.</div>
+  <div id="fenster"><img id="a"><img id="b"></div>
+
+  <svg width="1920" height="1080"><path id="flut" fill="#0f3a3d" /></svg>
+  <div id="name" class="titel" style="left:140px;top:300px;font-size:330px;line-height:1;color:#f4f6f5">Ebbe</div>
+  <div id="slogan" class="titel" style="left:150px;top:760px;font-size:84px;color:#f4f6f5">Am Monatsende weißt du, warum.</div>
+  <div id="linie" style="left:150px;top:690px;height:10px;border-radius:5px;background:#e8a03c"></div>
+</div>
+<script>
+// Jedes Bild hängt allein von der Zeit t (Sekunden) ab: window.zeige(t).
+window.DAUER = 25;
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const p = (t, von, bis) => clamp((t - von) / (bis - von));
+const raus = (x) => 1 - (1 - x) ** 3;
+const sanft = (x) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const mix = (a, b, x) => a + (b - a) * x;
+const euro = (n) => Math.round(n).toLocaleString("de-DE", { useGrouping: "always" }) + " €";
+
+/** Text blendet sanft steigend ein und wieder aus. */
+function text(el, t, ein, aus = 99) {
+  const e = raus(p(t, ein, ein + .8)), a = sanft(p(t, aus, aus + .5));
+  el.style.opacity = e * (1 - a);
+  el.style.translate = `0 ${(1 - e) * 36 - a * 24}px`;
+}
+
+const WOCHEN = 52;
+const posten = Array.from({ length: WOCHEN }, (_, i) => {
+  const el = document.createElement("div");
+  el.className = "zahl posten";
+  el.style.position = "absolute";
+  el.textContent = "40 €";
+  $("posten").append(el);
+  return { el, x: 140 + (i % 13) * 126.2, y: 470 + Math.floor(i / 13) * 122,
+    ein: .7 + 3.3 * (1 - (1 - i / 51) ** 1.8), weg: 4.9 + (i / 51) * .9 };
+});
+$("posten").style.cssText = "left:0;top:0";
+
+// Anteil des Budgets, der bis zum jeweiligen Tag verbraucht ist (Beispielmonat, 1.985 €).
+const BUDGET = 1985;
+const VERBRAUCH = [[0, 0], [2, 45], [3, 935], [6, 990], [9, 1075], [12, 1150], [15, 1235], [18, 1310]];
+function verbrauch(tag) {
+  let i = 1;
+  while (i < VERBRAUCH.length - 1 && VERBRAUCH[i][0] < tag) i++;
+  const [t0, v0] = VERBRAUCH[i - 1], [t1, v1] = VERBRAUCH[i];
+  return mix(v0, v1, sanft(clamp((tag - t0) / (t1 - t0))));
+}
+
+const DIALOG = 18;
+const dialogBild = (n) => `material/dialog-${String(n).padStart(2, "0")}.jpg`;
+const bilder = {};
+window.bereit = Promise.all([
+  ...[...Array.from({ length: DIALOG }, (_, i) => dialogBild(i)), "material/transaktionen.jpg", "material/auswertung.jpg"]
+    .map((src) => { const i = new Image(); i.src = src; bilder[src] = i; return i.decode(); }),
+  ...["600 20px Bricolage", "500 20px Inter", "20px Plex"].map((f) => document.fonts.load(f, "Ä€")),
+]);
+const setze = async (img, src) => { if (img.getAttribute("src") !== src) { img.src = src; await img.decode(); } };
+
+window.zeige = async (t) => {
+  // 1 — kleine Beträge
+  text($("t1"), t, -.35, 4.9);
+  const sichtbar = posten.filter((q) => t >= q.ein).length;
+  $("woche").textContent = `Woche ${Math.max(1, sichtbar)}`;
+  text($("woche"), t, .5, 4.9);
+  // 2 — fließen zur Summe zusammen
+  let angekommen = 0;
+  for (const q of posten) {
+    const e = raus(p(t, q.ein, q.ein + .35)), w = sanft(p(t, q.weg, q.weg + .9));
+    if (w > .85) angekommen++;
+    const x = mix(q.x, 897, w), y = mix(q.y, 440, w) - Math.sin(w * Math.PI) * 50;
+    q.el.style.opacity = e * (1 - p(w, .45, .8));
+    q.el.style.translate = `${x}px ${y + (1 - e) * 14}px`;
+    q.el.style.scale = mix(1, 1.5, w);
+  }
+  $("summe").textContent = euro(angekommen * 40);
+  const sEin = raus(p(t, 5.75, 6.25)), sAus = sanft(p(t, 8.5, 9));
+  $("summe").style.opacity = sEin * (1 - sAus);
+  $("summe").style.translate = `0 ${-sAus * 24}px`;
+  text($("t2"), t, 6.7, 8.5);
+
+  // 3 — Tidenband: wächst aus einer Linie unter der Summe
+  const linie = raus(p(t, 7.1, 8.1)), dick = sanft(p(t, 8.7, 9.6)), bWeg = sanft(p(t, 15.6, 16.1));
+  const h = mix(8, 170, dick), breite = mix(0, mix(700, 1640, dick), linie);
+  const bx = 960 - breite / 2, by = mix(790, 500, dick);
+  const lauf = p(t, 10, 13.8), tag = mix(0, 18, sanft(lauf) * .35 + lauf * .65);
+  const rest = BUDGET - verbrauch(tag), kante = bx + breite * rest / BUDGET;
+  for (const id of ["spur", "pilleRect"]) {
+    const r = $(id);
+    r.setAttribute("x", bx); r.setAttribute("y", by); r.setAttribute("width", breite); r.setAttribute("height", h); r.setAttribute("rx", h / 2);
+  }
+  const hub = 11 * p(t, 9.9, 10.4) * mix(1, .45, p(t, 13.8, 15));
+  let d = `M${bx - 2} ${by - 2}`;
+  for (let i = 0; i <= 24; i++) {
+    const y = by - 2 + (h + 4) * i / 24;
+    d += `L${kante + hub * Math.sin(i / 24 * 7 - t * 3.2)} ${y}`;
+  }
+  $("wasser").setAttribute("d", d + `L${bx - 2} ${by + h + 2}Z`);
+  $("band").style.opacity = p(t, 7.1, 7.2) * (1 - bWeg);
+  const planX = bx + breite * (1 - tag / 30), pEin = raus(p(t, 12, 12.6));
+  const pl = $("plan");
+  pl.setAttribute("x1", planX); pl.setAttribute("x2", planX);
+  pl.setAttribute("y1", by - 24); pl.setAttribute("y2", mix(by - 24, by + h + 24, pEin));
+  pl.style.opacity = p(t, 12, 12.1);
+  $("planText").style.left = `${planX - 150}px`;
+  text($("planText"), t, 12.4, 15.6);
+  text($("t3"), t, 9.1, 15.6);
+  $("tag").textContent = `${Math.max(1, Math.ceil(tag))}. November`;
+  text($("tag"), t, 9.6, 15.6);
+  $("rest").textContent = `Noch ${euro(rest)}`;
+  text($("rest"), t, 9.8, 15.6);
+
+  // 4 — echte App-Ansichten
+  const f = raus(p(t, 15.9, 16.7));
+  $("fenster").style.opacity = f;
+  $("fenster").style.translate = `0 ${(1 - f) * 70}px`;
+  text($("t4"), t, 16.1);
+  text($("t5"), t, 17.3);
+  // Dialogbilder 0–5: Betrag, 6–17: Beschreibung
+  const n = t < 17.5 ? Math.floor(p(t, 16.8, 17.4) * 5) : 5 + Math.floor(p(t, 17.6, 18.5) * 12);
+  const nachher = t < 19.6 ? "material/transaktionen.jpg" : "material/auswertung.jpg";
+  await setze($("a"), t < 19.5 ? dialogBild(n) : "material/transaktionen.jpg");
+  await setze($("b"), nachher);
+  $("b").style.opacity = t < 19.6 ? p(t, 18.75, 18.95) : sanft(p(t, 19.6, 19.95));
+
+  // 5 — Flut, Name, Slogan
+  const fl = sanft(p(t, 20.9, 21.9)), rand = mix(2040, -120, fl);
+  let w = "M1920 0";
+  for (let i = 0; i <= 40; i++) w += `L${rand + 46 * Math.sin(i / 40 * 8 + t * 3)} ${i * 27}`;
+  $("flut").setAttribute("d", fl > 0 ? w + "L1920 1080Z" : "");
+  text($("name"), t, 21.6);
+  text($("slogan"), t, 22.3);
+  // Die Linie zieht sich zurück wie das Wasser bei Ebbe.
+  $("linie").style.width = `${mix(1620, 560, sanft(p(t, 22.1, 24)))}px`;
+  $("linie").style.opacity = p(t, 21.8, 22.2);
+};
+// Direkt im Browser geöffnet (über einen lokalen Server): läuft in Schleife.
+if (!navigator.webdriver) window.bereit.then(() => {
+  const start = performance.now();
+  (async function lauf() { await zeige(((performance.now() - start) / 1000) % DAUER); requestAnimationFrame(lauf); })();
+});
+</script>
+</html>

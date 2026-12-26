@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Ebbe-Clip: erzeugte Zwischenbilder
+/video/material/*.jpg
+/video/standbilder/
