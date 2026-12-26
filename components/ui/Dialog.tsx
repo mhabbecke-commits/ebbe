@@ -66,7 +66,7 @@ export function Dialog({ open, onClose, titel, children }: DialogProps) {
       ref={dialogRef}
       onClick={handleBackdropKlick}
       aria-labelledby={titelId}
-      className="w-[calc(100%-2rem)] max-w-md rounded-card border-none bg-card p-0 text-petrol shadow-xl backdrop:bg-petrol/40 open:animate-none"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-card border-none bg-card p-0 text-petrol shadow-xl backdrop:bg-petrol/40 open:animate-none"
     >
       <div className="max-h-[85vh] overflow-y-auto p-6" onClick={(event) => event.stopPropagation()}>
         <div className="flex items-start justify-between gap-4">

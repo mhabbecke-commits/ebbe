@@ -47,9 +47,6 @@ const server = http.createServer((req, res) => {
   await page.goto(`${basis}/transaktionen`);
   await page.getByRole("button", { name: "Buchung anlegen" }).click();
   const dialog = page.locator("dialog[open]");
-  // Nur für die Aufnahme: In der App klebt der Dialog derzeit oben links, weil Tailwind
-  // das `margin: auto` von <dialog> zurücksetzt. Zeile entfernen, sobald das behoben ist.
-  await page.addStyleTag({ content: "dialog { margin: auto; }" });
   await dialog.getByLabel("Kategorie").selectOption({ label: "Freizeit" });
   let n = 0;
   const schritt = () => bild(`dialog-${String(n++).padStart(2, "0")}`);

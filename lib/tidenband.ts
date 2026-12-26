@@ -44,7 +44,9 @@ export function berechneTidenband({
 
   const wasserstandPercent = clamp01(1 - verbrauchRatio) * 100;
   const ueberschussPercent = istUeberschritten ? clamp01(verbrauchRatio - 1) * 100 : 0;
-  const markerPercent = clamp01(berechneElapsedRatio(jahr, monat, heute)) * 100;
+  // Der Wasserstand zeigt den Rest, also markiert auch die Planlinie den Rest, der bei
+  // gleichmäßigem Verbrauch heute noch übrig wäre.
+  const markerPercent = clamp01(1 - berechneElapsedRatio(jahr, monat, heute)) * 100;
 
   return { wasserstandPercent, ueberschussPercent, markerPercent, verbrauchRatio, istUeberschritten };
 }
