@@ -15,39 +15,94 @@ html, body { background: #f4f6f5; }
 .posten { font-size: 38px; color: #c4452f; left: 0; top: 0; width: 126px; text-align: center; }
 #fenster { left: 680px; top: 110px; width: 1160px; height: 860px; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px #0f3a3d2e; background: #fff; }
 #fenster img { position: absolute; inset: 0; width: 100%; height: 100%; }
-svg { left: 0; top: 0; }
+svg { left: 0; top: 0; width: 100%; height: 100%; }
+#posten { left: 0; top: 0; }
+#summe, #t2 { left: 0; width: 100%; text-align: center; }
+#summe { line-height: 1; letter-spacing: -.05em; }
+#woche, #tag { font-size: 44px; color: #5c6b6a; }
+#planText { width: 300px; text-align: center; font-size: 40px; font-weight: 500; color: #5c6b6a; }
+#rest { font-size: 76px; }
+#name { font-size: 330px; line-height: 1; }
+#name, #slogan { color: #f4f6f5; }
+#linie { height: 10px; border-radius: 5px; background: #e8a03c; }
+
+/* Querformat, 1920 × 1080 */
+.quer .nurHoch { display: none; }
+.quer #t1 { left: 140px; top: 130px; }
+.quer #woche { right: 140px; top: 276px; }
+.quer #summe { top: 330px; font-size: 250px; }
+.quer #t2 { top: 640px; }
+.quer #t3 { left: 140px; top: 170px; }
+.quer #tag { left: 140px; top: 400px; }
+.quer #planText { top: 706px; }
+.quer #rest { left: 140px; top: 800px; }
+.quer #t4, .quer #t5 { left: 100px; font-size: 76px; }
+.quer #t4 { top: 380px; }
+.quer #t5 { top: 490px; }
+.quer #name { left: 140px; top: 300px; }
+.quer #slogan { left: 150px; top: 760px; font-size: 84px; }
+.quer #linie { left: 150px; top: 690px; }
+
+/* Hochformat, 1080 × 1920. Wichtiges bleibt zwischen y = 240 und 1580: Darüber und
+   darunter legen Instagram, TikTok und YouTube ihre eigenen Texte und Knöpfe. */
+.hoch#buehne { width: 1080px; height: 1920px; }
+.hoch .titel { font-size: 108px; }
+.hoch .posten { font-size: 48px; width: 225px; }
+.hoch #t1 { left: 90px; top: 260px; }
+.hoch #woche { left: 90px; top: 530px; font-size: 52px; }
+.hoch #summe { top: 690px; font-size: 220px; }
+.hoch #t2 { top: 940px; }
+.hoch #t3 { left: 90px; top: 340px; }
+.hoch #tag { left: 90px; top: 690px; font-size: 52px; }
+.hoch #planText { top: 1012px; font-size: 46px; }
+.hoch #rest { left: 90px; top: 1130px; font-size: 104px; }
+.hoch #t4, .hoch #t5 { left: 90px; font-size: 92px; }
+.hoch #t4 { top: 230px; }
+.hoch #t5 { top: 345px; }
+.hoch #fenster { left: 270px; top: 585px; width: 540px; height: 1043px; border-radius: 40px; }
+.hoch #name { left: 80px; top: 560px; font-size: 380px; }
+.hoch #linie { left: 90px; top: 1000px; }
+.hoch #slogan { left: 90px; top: 1070px; font-size: 104px; }
 </style>
 <div id="buehne">
-  <div id="t1" class="titel" style="left:140px;top:130px">40 € pro Woche<br>für Lieferdienste.</div>
-  <div id="woche" class="zahl" style="right:140px;top:276px;font-size:44px;color:#5c6b6a"></div>
+  <div id="t1" class="titel">40 € pro Woche<br>für Lieferdienste.</div>
+  <div id="woche" class="zahl"></div>
   <div id="posten"></div>
-  <div id="summe" class="zahl" style="left:0;width:1920px;top:330px;text-align:center;font-size:250px;line-height:1;letter-spacing:-.05em"></div>
-  <div id="t2" class="titel" style="left:0;width:1920px;top:640px;text-align:center">im Jahr.</div>
+  <div id="summe" class="zahl"></div>
+  <div id="t2" class="titel">im Jahr.</div>
 
-  <div id="t3" class="titel" style="left:140px;top:170px">Sehen, wo der Monat steht.</div>
-  <div id="tag" class="zahl" style="left:140px;top:400px;font-size:44px;color:#5c6b6a"></div>
-  <svg id="band" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <div id="t3" class="titel">Sehen, wo <br class="nurHoch">der Monat steht.</div>
+  <div id="tag" class="zahl"></div>
+  <svg id="band">
     <defs><clipPath id="pille"><rect id="pilleRect" /></clipPath></defs>
     <rect id="spur" fill="#fff" />
     <path id="wasser" fill="#0f3a3d" clip-path="url(#pille)" />
     <line id="plan" stroke="#e8a03c" stroke-width="7" stroke-linecap="round" />
   </svg>
-  <div id="planText" style="top:706px;width:300px;text-align:center;font-size:40px;font-weight:500;color:#5c6b6a">Plan</div>
-  <div id="rest" class="zahl" style="left:140px;top:800px;font-size:76px"></div>
+  <div id="planText">Plan</div>
+  <div id="rest" class="zahl"></div>
 
-  <div id="t4" class="titel" style="left:100px;top:380px;font-size:76px;white-space:normal;width:560px">Ohne Konto.</div>
-  <div id="t5" class="titel" style="left:100px;top:490px;font-size:76px;white-space:normal;width:560px">Alles bleibt auf deinem Gerät.</div>
+  <div id="t4" class="titel">Ohne Konto.</div>
+  <div id="t5" class="titel">Alles bleibt auf <br>deinem Gerät.</div>
   <div id="fenster"><img id="a"><img id="b"></div>
 
-  <svg width="1920" height="1080"><path id="flut" fill="#0f3a3d" /></svg>
-  <div id="name" class="titel" style="left:140px;top:300px;font-size:330px;line-height:1;color:#f4f6f5">Ebbe</div>
-  <div id="slogan" class="titel" style="left:150px;top:760px;font-size:84px;color:#f4f6f5">Am Monatsende weißt du, warum.</div>
-  <div id="linie" style="left:150px;top:690px;height:10px;border-radius:5px;background:#e8a03c"></div>
+  <svg><path id="flut" fill="#0f3a3d" /></svg>
+  <div id="name" class="titel">Ebbe</div>
+  <div id="slogan" class="titel">Am Monatsende <br class="nurHoch">weißt du, warum.</div>
+  <div id="linie"></div>
 </div>
 <script>
 // Jedes Bild hängt allein von der Zeit t (Sekunden) ab: window.zeige(t).
 window.DAUER = 25;
 const $ = (id) => document.getElementById(id);
+// clip.html?format=hoch zeigt die Hochkant-Fassung. Texte und Zeiten sind für beide gleich.
+const HOCH = new URLSearchParams(location.search).get("format") === "hoch";
+$("buehne").className = HOCH ? "hoch" : "quer";
+const L = HOCH
+  ? { spalten: 4, x: 90, y: 640, dx: 225, dy: 70, zielX: 428, zielY: 770,
+      mitte: 540, breite: 900, linieY: 1095, linieB: 560, bandY: 790, linieVon: 900, linieBis: 400, bild: "handy-" }
+  : { spalten: 13, x: 140, y: 470, dx: 126.2, dy: 122, zielX: 897, zielY: 440,
+      mitte: 960, breite: 1640, linieY: 790, linieB: 700, bandY: 500, linieVon: 1620, linieBis: 560, bild: "" };
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const p = (t, von, bis) => clamp((t - von) / (bis - von));
 const raus = (x) => 1 - (1 - x) ** 3;
@@ -69,10 +124,9 @@ const posten = Array.from({ length: WOCHEN }, (_, i) => {
   el.style.position = "absolute";
   el.textContent = "40 €";
   $("posten").append(el);
-  return { el, x: 140 + (i % 13) * 126.2, y: 470 + Math.floor(i / 13) * 122,
+  return { el, x: L.x + (i % L.spalten) * L.dx, y: L.y + Math.floor(i / L.spalten) * L.dy,
     ein: .7 + 3.3 * (1 - (1 - i / 51) ** 1.8), weg: 4.9 + (i / 51) * .9 };
 });
-$("posten").style.cssText = "left:0;top:0";
 
 // Anteil des Budgets, der bis zum jeweiligen Tag verbraucht ist (Beispielmonat, 1.985 €).
 const BUDGET = 1985;
@@ -85,10 +139,10 @@ function verbrauch(tag) {
 }
 
 const DIALOG = 18;
-const dialogBild = (n) => `material/dialog-${String(n).padStart(2, "0")}.jpg`;
+const dialogBild = (n) => `material/${L.bild}dialog-${String(n).padStart(2, "0")}.jpg`;
 const bilder = {};
 window.bereit = Promise.all([
-  ...[...Array.from({ length: DIALOG }, (_, i) => dialogBild(i)), "material/transaktionen.jpg", "material/auswertung.jpg"]
+  ...[...Array.from({ length: DIALOG }, (_, i) => dialogBild(i)), `material/${L.bild}transaktionen.jpg`, `material/${L.bild}auswertung.jpg`]
     .map((src) => { const i = new Image(); i.src = src; bilder[src] = i; return i.decode(); }),
   ...["600 20px Bricolage", "500 20px Inter", "20px Plex"].map((f) => document.fonts.load(f, "Ä€")),
 ]);
@@ -105,7 +159,7 @@ window.zeige = async (t) => {
   for (const q of posten) {
     const e = raus(p(t, q.ein, q.ein + .35)), w = sanft(p(t, q.weg, q.weg + .9));
     if (w > .85) angekommen++;
-    const x = mix(q.x, 897, w), y = mix(q.y, 440, w) - Math.sin(w * Math.PI) * 50;
+    const x = mix(q.x, L.zielX, w), y = mix(q.y, L.zielY, w) - Math.sin(w * Math.PI) * 50;
     q.el.style.opacity = e * (1 - p(w, .45, .8));
     q.el.style.translate = `${x}px ${y + (1 - e) * 14}px`;
     q.el.style.scale = mix(1, 1.5, w);
@@ -118,8 +172,8 @@ window.zeige = async (t) => {
 
   // 3 — Tidenband: wächst aus einer Linie unter der Summe
   const linie = raus(p(t, 7.1, 8.1)), dick = sanft(p(t, 8.7, 9.6)), bWeg = sanft(p(t, 15.6, 16.1));
-  const h = mix(8, 170, dick), breite = mix(0, mix(700, 1640, dick), linie);
-  const bx = 960 - breite / 2, by = mix(790, 500, dick);
+  const h = mix(8, 170, dick), breite = mix(0, mix(L.linieB, L.breite, dick), linie);
+  const bx = L.mitte - breite / 2, by = mix(L.linieY, L.bandY, dick);
   const lauf = p(t, 10, 13.8), tag = mix(0, 18, sanft(lauf) * .35 + lauf * .65);
   const rest = BUDGET - verbrauch(tag), kante = bx + breite * rest / BUDGET;
   for (const id of ["spur", "pilleRect"]) {
@@ -155,20 +209,29 @@ window.zeige = async (t) => {
   text($("t5"), t, 17.3);
   // Dialogbilder 0–5: Betrag, 6–17: Beschreibung
   const n = t < 17.5 ? Math.floor(p(t, 16.8, 17.4) * 5) : 5 + Math.floor(p(t, 17.6, 18.5) * 12);
-  const nachher = t < 19.6 ? "material/transaktionen.jpg" : "material/auswertung.jpg";
-  await setze($("a"), t < 19.5 ? dialogBild(n) : "material/transaktionen.jpg");
+  const nachher = t < 19.6 ? `material/${L.bild}transaktionen.jpg` : `material/${L.bild}auswertung.jpg`;
+  await setze($("a"), t < 19.5 ? dialogBild(n) : `material/${L.bild}transaktionen.jpg`);
   await setze($("b"), nachher);
   $("b").style.opacity = t < 19.6 ? p(t, 18.75, 18.95) : sanft(p(t, 19.6, 19.95));
 
   // 5 — Flut, Name, Slogan
-  const fl = sanft(p(t, 20.9, 21.9)), rand = mix(2040, -120, fl);
-  let w = "M1920 0";
-  for (let i = 0; i <= 40; i++) w += `L${rand + 46 * Math.sin(i / 40 * 8 + t * 3)} ${i * 27}`;
-  $("flut").setAttribute("d", fl > 0 ? w + "L1920 1080Z" : "");
+  const fl = sanft(p(t, 20.9, 21.9));
+  let w = "";
+  if (HOCH) { // steigt von unten
+    const rand = mix(2040, -120, fl);
+    for (let i = 0; i <= 40; i++) w += `${i ? "L" : "M"}${i * 27} ${rand + 40 * Math.sin(i / 40 * 6 + t * 3)}`;
+    w += "L1080 1920L0 1920Z";
+  } else { // kommt von rechts
+    const rand = mix(2040, -120, fl);
+    w = "M1920 0";
+    for (let i = 0; i <= 40; i++) w += `L${rand + 46 * Math.sin(i / 40 * 8 + t * 3)} ${i * 27}`;
+    w += "L1920 1080Z";
+  }
+  $("flut").setAttribute("d", fl > 0 ? w : "");
   text($("name"), t, 21.6);
   text($("slogan"), t, 22.3);
   // Die Linie zieht sich zurück wie das Wasser bei Ebbe.
-  $("linie").style.width = `${mix(1620, 560, sanft(p(t, 22.1, 24)))}px`;
+  $("linie").style.width = `${mix(L.linieVon, L.linieBis, sanft(p(t, 22.1, 24)))}px`;
   $("linie").style.opacity = p(t, 21.8, 22.2);
 };
 // Direkt im Browser geöffnet (über einen lokalen Server): läuft in Schleife.

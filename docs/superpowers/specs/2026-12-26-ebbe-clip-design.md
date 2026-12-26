@@ -13,7 +13,7 @@ Zielgruppe und Einsatzort sind noch nicht festgelegt.
 
 **Leitplanken:** Farben, Schriften und Ton aus `REQUIREMENTS.md`. Keine Ausrufezeichen, Emojis, Konfetti.
 
-**Nicht im Umfang:** Änderungen an der App, Tonspur, Hochkant-Version.
+**Nicht im Umfang:** Änderungen an der App, Tonspur. (Die Hochkant-Version kam am 26.12.2026 auf Wunsch dazu.)
 
 **Ansätze:** (1) HTML-Zeitleiste, Bild für Bild mit Playwright gerendert — gewählt: keine neuen
 Abhängigkeiten, exakt reproduzierbar, nutzt die Schriften der App. (2) Remotion — komfortabler, aber
