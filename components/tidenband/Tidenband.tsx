@@ -12,9 +12,15 @@ export function Tidenband({ budgetCents, verbrauchtCents, jahr, monat }: Tidenba
     berechneTidenband({ budgetCents, verbrauchtCents, jahr, monat, heute: new Date() });
 
   const prozentText = Math.round(verbrauchRatio * 100);
+  // markerPercent ist der planmäßige Rest, also ist 100 - markerPercent der planmäßige Verbrauch.
+  const planAbweichung = prozentText - Math.round(100 - markerPercent);
+  const planText =
+    planAbweichung === 0
+      ? "im Plan"
+      : `${Math.abs(planAbweichung)} ${Math.abs(planAbweichung) === 1 ? "Prozentpunkt" : "Prozentpunkte"} ${planAbweichung > 0 ? "über" : "unter"} Plan`;
   const statusText = istUeberschritten
     ? `${prozentText} % des Budgets verbraucht, ${Math.round((verbrauchRatio - 1) * 100)} % über Budget`
-    : `${prozentText} % des Budgets verbraucht, im Plan`;
+    : `${prozentText} % des Budgets verbraucht, ${planText}`;
 
   return (
     <div className="w-full">
@@ -32,8 +38,9 @@ export function Tidenband({ budgetCents, verbrauchtCents, jahr, monat }: Tidenba
             aria-hidden="true"
           />
         )}
+        {/* Bernstein hebt sich vom Wasser ab, der Petrolrand vom hellen Grund. */}
         <div
-          className="absolute inset-y-0 w-px bg-slate/60"
+          className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-pill bg-amber ring-1 ring-petrol"
           style={{ left: `${markerPercent}%` }}
           aria-hidden="true"
         />
